@@ -1,0 +1,43 @@
+﻿
+@model List<EventGetVM>
+<div class="container">
+    <div class="row">
+        <div class="col-2">
+            <a asp-action="Create" class="btn btn-success">Create</a>
+        </div>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">ImagePath</th>
+                    <th scope="col">Location</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">CategoryName</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var category in Model)
+                {
+                    <tr>
+                        <th scope="row">@category.Id</th>
+                        <td>@category.Date</td>
+                        <td>@category.Description</td>
+                        <td>@category.ImagePath</td>
+                        <td>@category.Location</td>
+                        <td>@category.Price</td>
+                        <td>@category.CategoryName</td>
+                        <td>
+                            <a asp-action="Delete" asp-route-id="@category.Id" class="btn btn-danger">Delete</a>
+                            <a asp-action="Update" asp-route-id="@category.Id" class="btn btn-warning">Update</a>
+                        </td>
+                    </tr>
+                }
+
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
